@@ -1,0 +1,56 @@
+@import "tailwindcss";
+
+@custom-variant dark (&:where(.dark, .dark *));
+
+@theme inline {
+  --font-sans: var(--font-dm-sans), ui-sans-serif, system-ui, sans-serif;
+  --font-display: var(--font-manrope), ui-sans-serif, system-ui, sans-serif;
+  --font-serif: var(--font-playfair), Georgia, serif;
+  --color-paper: var(--paper);
+  --color-paper-2: var(--paper-2);
+  --color-surface: var(--surface);
+  --color-ink: var(--ink);
+  --color-muted: var(--muted);
+  --color-line: var(--line);
+  --color-forest: var(--forest);
+  --color-forest-2: var(--forest-2);
+  --color-lime: var(--lime);
+  --color-lime-deep: var(--lime-deep);
+  --color-orange: var(--orange);
+  --color-rose: var(--rose);
+}
+
+:root {
+  --paper: #f7f6f0;
+  --paper-2: #eeeee5;
+  --surface: #fffefa;
+  --ink: #1b2b24;
+  --muted: #717a70;
+  --line: #e4e4d9;
+  --forest: #173d31;
+  --forest-2: #245543;
+  --lime: #d4f078;
+  --lime-deep: #b7db51;
+  --orange: #e6a66f;
+  --rose: #e5b0a1;
+  --shadow: 0 18px 55px rgba(29, 47, 37, .08);
+  --radius: 22px;
+  color-scheme: light;
+}
+
+.dark {
+  --paper: #111c17;
+  --paper-2: #1a2921;
+  --surface: #1d2b23;
+  --ink: #edf2e9;
+  --muted: #a9b5a8;
+  --line: #34463a;
+  --forest: #d4f078;
+  --forest-2: #bce46b;
+  --lime: #c5e86c;
+  --lime-deep: #b3d75d;
+  --orange: #d89a62;
+  --rose: #d69a8d;
+  --shadow: 0 18px 55px rgba(0, 0, 0, .2);
+  color-scheme: dark;
+}

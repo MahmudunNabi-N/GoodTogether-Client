@@ -1,0 +1,6 @@
+import Link from "next/link";
+import { ArrowUpRight } from "lucide-react";
+
+export function SectionHeading({ eyebrow, title, text, link, linkLabel = "Explore all events" }: { eyebrow: string; title: string; text?: string; link?: string; linkLabel?: string }) {
+  return <div className="[display:flex] [align-items:flex-end] [justify-content:space-between] [gap:25px] [margin-bottom:42px] [&_h2]:[margin-top:13px] [&_h2]:[font-size:clamp(32px,_4vw,_46px)] [&_h2]:[letter-spacing:-.07em] [&_p]:[max-width:520px] [&_p]:[margin-top:11px] [&_p]:[color:var(--muted)] [&_p]:[font-size:13px] [&_p]:[line-height:1.8] max-[760px]:[align-items:flex-start] max-[760px]:[flex-direction:column] max-[760px]:[margin-bottom:27px] max-[760px]:[&_h2]:[font-size:34px]"><div><span className="[display:inline-flex] [align-items:center] [gap:8px] [color:var(--muted)] [font-size:10px] [font-weight:800] [letter-spacing:.16em] [line-height:1.4]">{eyebrow}</span><h2>{title}</h2>{text && <p>{text}</p>}</div>{link && <Link className="[display:inline-flex] [align-items:center] [gap:7px] [color:var(--forest)] [font-size:12px] [font-weight:800] [white-space:nowrap] dark:[color:var(--lime)] [&_svg]:[transition:transform_.2s_ease] [&:hover_svg]:[transform:translate(3px,_-3px)] section-action" href={link}>{linkLabel} <ArrowUpRight size={16} /></Link>}</div>;
+}
