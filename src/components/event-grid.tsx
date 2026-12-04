@@ -90,12 +90,10 @@ export function EventGrid({
     setRetryCount((current) => current + 1);
   }
 
-  // Show loading skeleton while events are being fetched.
   if (result.key !== requestKey) {
     return <EventSkeleton count={limit} />;
   }
 
-  // Show error message with retry option.
   if (result.error) {
     return (
       <div className="[display:flex] [min-height:220px] [flex-direction:column] [align-items:center] [justify-content:center] [gap:12px] [padding:30px_20px] [border:1px_solid_#e9c5bd] [border-radius:14px] [background:#fff0eb] [color:#8a3f34] [text-align:center]">
@@ -123,7 +121,6 @@ export function EventGrid({
     );
   }
 
-  // Show empty state when there are no events.
   if (!result.events.length) {
     return (
       <div className="[display:flex] [min-height:260px] [flex-direction:column] [align-items:center] [justify-content:center] [padding:45px_20px] [border:1px_dashed_var(--line)] [border-radius:17px] [text-align:center] [&_h3]:[font-size:21px] [&_h2]:[font-size:21px] [&_p]:[max-width:410px] [&_p]:[margin:8px_0_19px] [&_p]:[color:var(--muted)] [&_p]:[font-size:11px] [&_p]:[line-height:1.8]"
@@ -133,12 +130,21 @@ export function EventGrid({
         </span>
 
         <h3>{emptyTitle}</h3>
+
         <p>{emptyText}</p>
+
+        <button
+          type="button"
+          onClick={handleRetry}
+          className="[display:inline-flex] [min-height:40px] [align-items:center] [justify-content:center] [gap:8px] [padding:0_17px] [border:1px_solid_var(--line)] [border-radius:999px] [background:var(--surface)] [color:var(--ink)] [font-size:11px] [font-weight:700] [cursor:pointer] [transition:background_.2s_ease,_transform_.2s_ease] hover:[background:var(--paper-2)] hover:[transform:translateY(-1px)]"
+        >
+          <RefreshCw size={14} />
+          Refresh events
+        </button>
       </div>
     );
   }
 
-  // Display successfully loaded events.
   return (
     <div className="[display:grid] [grid-template-columns:repeat(3,_minmax(0,_1fr))] [gap:25px] max-[760px]:[grid-template-columns:repeat(2,_minmax(0,_1fr))] max-[760px]:[gap:15px] max-[480px]:[grid-template-columns:1fr]">
       {result.events.map((event) => (
