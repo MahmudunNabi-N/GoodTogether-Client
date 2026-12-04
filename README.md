@@ -1,78 +1,170 @@
-# GoodTogether API
+# GoodTogether
 
-A RESTful backend API for **GoodTogether**, a community-driven platform that helps people discover, create, and participate in social impact events.
+A community-driven platform designed to bring people together through meaningful social activities and positive change.
 
-Built with Express.js, TypeScript, MongoDB, and Better Auth JWT authentication.
+GoodTogether helps people discover upcoming community events, organize social initiatives, connect with others, and participate in activities that make a difference.
 
-## Live Links
+🌐 **Live Website:** https://good-together-client.vercel.app
 
-- **Live API:** https://goodtogether-server.onrender.com
-- **API Health Check:** https://goodtogether-server.onrender.com/api/health
-- **Client Application:** https://good-together-client.vercel.app
-- **GitHub Repository:** https://github.com/MahmudunNabi-N/GoodTogether-Server
+🔗 **Backend API:** https://goodtogether-server.onrender.com
+
+📦 **Client Repository:** https://github.com/MahmudunNabi-N/GoodTogether-Client
+
+⚙️ **Server Repository:** https://github.com/MahmudunNabi-N/GoodTogether-Server
+
+---
+
+## About the Project
+
+GoodTogether is a full-stack community event platform where users can explore social impact activities, create their own events, and participate in initiatives that support their communities.
+
+The frontend is built with Next.js and TypeScript, while Better Auth handles authentication and the Express backend provides the REST API.
 
 ## Features
 
-- RESTful API architecture using Express 5.
-- MongoDB database integration.
-- Create, read, update, and delete community events.
-- Discover upcoming events.
-- Join events and manage registrations.
+### Authentication & User Management
+- User registration with email and password.
+- Secure user login and logout.
+- Google OAuth sign-in support.
+- Better Auth session management.
+- Protected application pages.
+- User profile management.
+
+### Community Events
+- Browse upcoming community events.
+- Explore individual event details.
+- Create new community events.
+- Update events created by the logged-in user.
+- Delete events created by the logged-in user.
+- Join upcoming events.
 - Prevent duplicate event registrations.
-- User-specific event management.
-- Secure JWT verification using Better Auth JWKS.
-- Protected API routes.
-- Request validation with Zod.
-- CORS configuration for the frontend application.
-- Security headers with Helmet.
-- Centralized error handling.
-- Database health monitoring.
+- View events joined by the current user.
+
+### User Experience
+- Responsive user interface.
+- Modern and clean design.
+- Dark and light theme support.
+- Loading skeletons for better loading experiences.
+- Toast notifications for user feedback.
+- Custom error and not-found pages.
+- Reusable UI components.
 
 ## Tech Stack
 
 | Technology | Purpose |
 |---|---|
-| Node.js | JavaScript runtime |
-| Express 5 | Backend framework |
+| Next.js 16 | React framework |
+| React 19 | UI library |
 | TypeScript | Type safety |
-| MongoDB | Database |
-| MongoDB Node.js Driver | Database connection |
-| Better Auth | Authentication provider |
-| jose | JWT verification |
-| Zod | Request validation |
-| Helmet | Security headers |
-| CORS | Cross-origin resource sharing |
-| dotenv | Environment variables |
+| Tailwind CSS 4 | Styling |
+| Better Auth | Authentication |
+| MongoDB | Authentication database |
+| Express.js | Backend REST API |
+| Lucide React | Icons |
+| React Hot Toast | Notifications |
+| Vercel | Frontend deployment |
+| Render | Backend deployment |
+
+## Project Architecture
+
+GoodTogether follows a separated client-server architecture.
+
+```text
+              GoodTogether
+                    |
+          +---------+---------+
+          |                   |
+      Client App          Server API
+       Next.js              Express
+          |                   |
+          |                   |
+     Better Auth          REST API
+          |                   |
+          +---------+---------+
+                    |
+                 MongoDB
+```
+
+- **Client:** Handles the user interface, navigation, authentication experience, and API communication.
+- **Server:** Handles event operations, business logic, and protected API requests.
+- **Database:** MongoDB stores authentication information, events, and participant registrations.
 
 ## Project Structure
 
 ```text
-GoodTogether-Server/
+GoodTogether-Client/
+│
+├── public/
 │
 ├── src/
-│   ├── config/
-│   │   ├── database.ts
-│   │   └── env.ts
+│   ├── app/
+│   │   ├── api/
+│   │   │   └── auth/
+│   │   │       └── [...all]/
+│   │   │           └── route.ts
+│   │   │
+│   │   ├── create-event/
+│   │   │   └── page.tsx
+│   │   │
+│   │   ├── events/
+│   │   │   ├── [id]/
+│   │   │   │   └── page.tsx
+│   │   │   └── page.tsx
+│   │   │
+│   │   ├── joined-events/
+│   │   │   └── page.tsx
+│   │   │
+│   │   ├── login/
+│   │   │   └── page.tsx
+│   │   │
+│   │   ├── manage-events/
+│   │   │   ├── [id]/
+│   │   │   │   └── page.tsx
+│   │   │   └── page.tsx
+│   │   │
+│   │   ├── profile/
+│   │   │   └── page.tsx
+│   │   │
+│   │   ├── register/
+│   │   │   └── page.tsx
+│   │   │
+│   │   ├── error.tsx
+│   │   ├── globals.css
+│   │   ├── layout.tsx
+│   │   ├── loading.tsx
+│   │   ├── not-found.tsx
+│   │   └── page.tsx
 │   │
-│   ├── controllers/
-│   │   └── events.controller.ts
+│   ├── components/
+│   │   ├── ui/
+│   │   ├── auth-form.tsx
+│   │   ├── event-card.tsx
+│   │   ├── event-detail.tsx
+│   │   ├── event-form.tsx
+│   │   ├── event-grid.tsx
+│   │   ├── event-manager.tsx
+│   │   ├── event-skeleton.tsx
+│   │   ├── footer.tsx
+│   │   ├── navbar.tsx
+│   │   ├── profile-form.tsx
+│   │   ├── section-heading.tsx
+│   │   ├── theme-provider.tsx
+│   │   └── theme-toggle.tsx
 │   │
-│   ├── middleware/
-│   │   ├── error-handler.ts
-│   │   ├── not-found.ts
-│   │   └── require-auth.ts
-│   │
-│   ├── routes/
-│   │   └── events.routes.ts
-│   │
-│   ├── types/
-│   │
-│   └── index.ts
+│   └── lib/
+│       ├── api.ts
+│       ├── auth-client.ts
+│       ├── auth.ts
+│       ├── require-session.ts
+│       ├── types.ts
+│       └── utils.ts
 │
 ├── .env.example
 ├── .gitignore
 ├── package.json
 ├── package-lock.json
+├── next.config.ts
+├── postcss.config.mjs
 ├── tsconfig.json
 └── README.md
 ```
@@ -81,23 +173,24 @@ GoodTogether-Server/
 
 ### Prerequisites
 
-Make sure you have the following installed:
+Before running the project, make sure you have:
 
-- Node.js 20 or later
-- npm
-- MongoDB Atlas account or a local MongoDB instance
-- Git
+- Node.js 20.9 or later.
+- npm.
+- MongoDB Atlas account.
+- Git.
+- A running GoodTogether backend API.
 
 ### 1. Clone the Repository
 
 ```bash
-git clone https://github.com/MahmudunNabi-N/GoodTogether-Server.git
+git clone https://github.com/MahmudunNabi-N/GoodTogether-Client.git
 ```
 
-### 2. Navigate to the Project
+### 2. Navigate to the Project Directory
 
 ```bash
-cd GoodTogether-Server
+cd GoodTogether-Client
 ```
 
 ### 3. Install Dependencies
@@ -108,23 +201,36 @@ npm install
 
 ### 4. Configure Environment Variables
 
-Create a `.env` file in the project root.
+Create a `.env.local` file in the project root.
 
-Copy the contents of `.env.example` and provide your own configuration.
+Copy the configuration from `.env.example` and add your own credentials.
 
 ```env
+# Frontend application URL
+NEXT_PUBLIC_APP_URL=http://localhost:3000
+
+# Backend API URL
+NEXT_PUBLIC_API_URL=http://localhost:5000/api
+
+# Better Auth configuration
+BETTER_AUTH_URL=http://localhost:3000
+BETTER_AUTH_SECRET=your_secure_random_secret_at_least_32_characters
+
+# MongoDB configuration
 MONGODB_URL=your_mongodb_connection_string
 MONGODB_DB_NAME=goodtogether
 
-BETTER_AUTH_URL=http://localhost:3000
-
-CLIENT_URL=http://localhost:3000
-
-PORT=5000
-NODE_ENV=development
+# Google OAuth credentials
+GOOGLE_CLIENT_ID=your_google_client_id
+GOOGLE_CLIENT_SECRET=your_google_client_secret
 ```
 
-**Important:** Never commit your actual `.env` file or expose database credentials and other secrets publicly.
+**Security Notice:**
+
+- Never commit `.env.local` or expose private credentials.
+- Keep `BETTER_AUTH_SECRET`, `MONGODB_URL`, and `GOOGLE_CLIENT_SECRET` private.
+- Only variables prefixed with `NEXT_PUBLIC_` are intended to be exposed to the browser.
+- Use your own MongoDB connection string and OAuth credentials.
 
 ### 5. Run the Development Server
 
@@ -132,54 +238,66 @@ NODE_ENV=development
 npm run dev
 ```
 
-The API will be available at:
+Open your browser and visit:
 
 ```text
-http://localhost:5000
-```
-
-### 6. Build for Production
-
-```bash
-npm run build
-```
-
-### 7. Start the Production Server
-
-```bash
-npm start
+http://localhost:3000
 ```
 
 ## Environment Variables
 
 | Variable | Description |
 |---|---|
+| `NEXT_PUBLIC_APP_URL` | Public URL of the frontend application |
+| `NEXT_PUBLIC_API_URL` | Base URL of the Express backend API |
+| `BETTER_AUTH_URL` | Base URL used by Better Auth |
+| `BETTER_AUTH_SECRET` | Secret key used by Better Auth |
 | `MONGODB_URL` | MongoDB connection string |
 | `MONGODB_DB_NAME` | MongoDB database name |
-| `BETTER_AUTH_URL` | Base URL of the Better Auth application |
-| `CLIENT_URL` | Allowed frontend origin for CORS |
-| `PORT` | Server port |
-| `NODE_ENV` | Application environment |
+| `GOOGLE_CLIENT_ID` | Google OAuth client ID |
+| `GOOGLE_CLIENT_SECRET` | Google OAuth client secret |
 
-### Production Configuration
+## Authentication
 
-For the deployed application, configure the following values in your hosting provider:
+GoodTogether uses **Better Auth** for authentication and session management.
 
-```env
-MONGODB_URL=your_mongodb_connection_string
-MONGODB_DB_NAME=goodtogether
+Supported authentication methods:
 
-BETTER_AUTH_URL=https://good-together-client.vercel.app
-CLIENT_URL=https://good-together-client.vercel.app
+- Email and password registration.
+- Email and password login.
+- Google OAuth sign-in when Google credentials are configured.
 
-NODE_ENV=production
+The application uses Better Auth's JWT client plugin to obtain access tokens for protected backend API requests.
+
+Authenticated API requests include:
+
+```http
+Authorization: Bearer YOUR_ACCESS_TOKEN
 ```
 
-The hosting provider supplies the `PORT` environment variable.
+The backend verifies these tokens using the Better Auth JWKS endpoint.
 
-**CORS Note:** `CLIENT_URL` must exactly match the deployed frontend origin. Do not add a trailing slash.
+## Backend API Integration
 
-## API Endpoints
+The frontend communicates with the Express backend through a centralized API utility.
+
+API utility:
+
+```text
+src/lib/api.ts
+```
+
+The API helper supports:
+
+- GET requests.
+- POST requests.
+- PATCH requests.
+- DELETE requests.
+- Automatic JSON headers.
+- Authenticated requests with Bearer tokens.
+- Centralized API error handling.
+
+### Backend API Endpoints
 
 Base URL:
 
@@ -187,151 +305,116 @@ Base URL:
 https://goodtogether-server.onrender.com/api
 ```
 
-### Health Check
-
 | Method | Endpoint | Description |
 |---|---|---|
-| GET | `/health` | Check API and database health |
+| GET | `/events` | Retrieve upcoming events |
+| GET | `/events?limit=6` | Retrieve six upcoming events |
+| GET | `/events/:id` | Retrieve event details |
+| POST | `/events` | Create an event |
+| GET | `/events/mine` | Retrieve events created by the user |
+| PATCH | `/events/:id` | Update an event |
+| DELETE | `/events/:id` | Delete an event |
+| POST | `/events/:id/join` | Join an event |
+| GET | `/events/joined` | Retrieve joined events |
 
-### Events
+## Application Routes
 
-| Method | Endpoint | Authentication | Description |
-|---|---|---|---|
-| GET | `/events` | Public | Get upcoming events |
-| GET | `/events?limit=6` | Public | Get a limited number of upcoming events |
-| GET | `/events/:id` | Public | Get event details |
-| POST | `/events` | Required | Create a new event |
-| GET | `/events/mine` | Required | Get events created by the current user |
-| PATCH | `/events/:id` | Required | Update an event |
-| DELETE | `/events/:id` | Required | Delete an event |
-| POST | `/events/:id/join` | Required | Join an event |
-| GET | `/events/joined` | Required | Get events joined by the current user |
-
-### Event Types
-
-The API supports the following event categories:
-
-- Cleanup
-- Plantation
-- Donation
-- Food Drive
-- Education
-- Animal Welfare
-- Other
-
-### Create Event Example
-
-**POST** `/api/events`
-
-Request body:
-
-```json
-{
-  "title": "Community Cleanup Day",
-  "description": "Join our community to make the neighborhood cleaner and greener.",
-  "eventType": "Cleanup",
-  "imageUrl": "https://example.com/event-image.jpg",
-  "location": "Dhaka, Bangladesh",
-  "eventDate": "2027-01-15"
-}
-```
-
-The event date must be a valid future date in `YYYY-MM-DD` format.
-
-## Authentication & Security
-
-GoodTogether uses **Better Auth** for user authentication.
-
-The backend validates access tokens using the JSON Web Key Set (JWKS) endpoint provided by Better Auth.
-
-JWKS endpoint:
-
-```text
-${BETTER_AUTH_URL}/api/auth/jwks
-```
-
-Protected routes require a valid JWT in the request header:
-
-```http
-Authorization: Bearer YOUR_ACCESS_TOKEN
-```
-
-The server verifies:
-
-- JWT signature
-- Token issuer
-- Token audience
-- Token expiration
-- Required user information
-
-User identity is obtained from the verified token rather than trusting user information submitted in the request body.
-
-## Validation & Error Handling
-
-- Zod validates event creation and update requests.
-- Invalid event data returns HTTP `400`.
-- Missing or invalid authentication returns HTTP `401`.
-- Unauthorized event modifications return HTTP `403`.
-- Missing resources return HTTP `404`.
-- Duplicate event registrations return HTTP `409`.
-- Unexpected server errors return HTTP `500`.
-
-## Database
-
-GoodTogether uses MongoDB to store event and participant information.
-
-Main collections:
-
-| Collection | Purpose |
+| Route | Description |
 |---|---|
-| `events` | Stores community events |
-| `event_participants` | Stores event registrations |
+| `/` | Homepage |
+| `/login` | User login |
+| `/register` | User registration |
+| `/events` | Browse community events |
+| `/events/[id]` | Event details |
+| `/create-event` | Create a new event |
+| `/manage-events` | Manage personal events |
+| `/manage-events/[id]` | Edit an event |
+| `/joined-events` | View joined events |
+| `/profile` | Manage user profile |
 
-The application creates database indexes during startup to support event queries and prevent duplicate registrations.
+Some application pages require an authenticated user session.
 
 ## Deployment
 
-The backend is deployed on **Render**.
+The frontend is deployed on **Vercel**.
 
-### Render Configuration
+### Vercel Deployment Steps
 
-| Setting | Value |
-|---|---|
-| Runtime | Node |
-| Build Command | `npm install --include=dev && npm run build` |
-| Start Command | `npm start` |
-| Health Check Path | `/api/health` |
+1. Push the client project to GitHub.
+2. Open [Vercel](https://vercel.com/).
+3. Import the `GoodTogether-Client` repository.
+4. Configure the environment variables.
+5. Deploy the application.
 
-Configure the production environment variables in the Render dashboard before deploying.
+### Production Environment Variables
 
-### CORS Configuration
+Configure these variables in Vercel under:
 
-The backend allows requests from the origin configured through `CLIENT_URL`.
+**Project → Settings → Environment Variables**
 
-For the production frontend:
+```env
+NEXT_PUBLIC_APP_URL=https://good-together-client.vercel.app
+
+NEXT_PUBLIC_API_URL=https://goodtogether-server.onrender.com/api
+
+BETTER_AUTH_URL=https://good-together-client.vercel.app
+
+BETTER_AUTH_SECRET=your_private_better_auth_secret
+
+MONGODB_URL=your_mongodb_connection_string
+
+MONGODB_DB_NAME=goodtogether
+
+GOOGLE_CLIENT_ID=your_google_client_id
+
+GOOGLE_CLIENT_SECRET=your_google_client_secret
+```
+
+Use the Production environment for the deployed website.
+
+After changing environment variables, redeploy the application so the new configuration is applied.
+
+### Google OAuth Configuration
+
+For Google sign-in, configure the OAuth credentials in Google Cloud Console.
+
+The production callback URL is:
+
+```text
+https://good-together-client.vercel.app/api/auth/callback/google
+```
+
+Make sure the deployed application URL is included in the authorized origins and the callback URL is included in the authorized redirect URIs.
+
+### Backend CORS Configuration
+
+The Express backend must allow the deployed frontend origin.
+
+Configure the backend's `CLIENT_URL` environment variable as:
 
 ```env
 CLIENT_URL=https://good-together-client.vercel.app
 ```
 
-If the frontend origin changes, update this environment variable and redeploy the backend.
+The value must match the frontend origin exactly, without a trailing slash.
 
 ## Available Scripts
 
 | Command | Description |
 |---|---|
-| `npm run dev` | Start development server with automatic reload |
-| `npm run build` | Compile TypeScript |
-| `npm start` | Start compiled production server |
+| `npm run dev` | Start the Next.js development server |
+| `npm run build` | Create a production build |
+| `npm start` | Start the production server |
+| `npm run lint` | Run ESLint |
 | `npm run typecheck` | Check TypeScript types |
 
-## Future Improvements
+## Related Repository
 
-- Pagination and advanced event filtering.
-- Rate limiting and API request throttling.
-- Automated API testing.
-- Expanded event management features.
-- Improved monitoring and logging.
+**GoodTogether Server**
+
+The backend repository contains the Express API, MongoDB integration, event management logic, and JWT verification.
+
+https://github.com/MahmudunNabi-N/GoodTogether-Server
 
 ## Author
 
@@ -341,4 +424,6 @@ If the frontend origin changes, update this environment variable and redeploy th
 
 ---
 
-Made with care for the GoodTogether community.
+Built with Next.js, TypeScript, and Better Auth.
+
+**GoodTogether — Bringing People Together for a Better Tomorrow.**
