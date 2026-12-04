@@ -1,3 +1,4 @@
+
 @import "tailwindcss";
 
 @custom-variant dark (&:where(.dark, .dark *));
@@ -33,6 +34,10 @@
   --lime-deep: #b7db51;
   --orange: #e6a66f;
   --rose: #e5b0a1;
+
+  /* Hero section background */
+  --hero-bg: #173d31;
+
   --shadow: 0 18px 55px rgba(29, 47, 37, .08);
   --radius: 22px;
   color-scheme: light;
@@ -51,6 +56,10 @@
   --lime-deep: #b3d75d;
   --orange: #d89a62;
   --rose: #d69a8d;
+
+  /* Keep Hero dark in dark mode */
+  --hero-bg: #111c17;
+
   --shadow: 0 18px 55px rgba(0, 0, 0, .2);
   color-scheme: dark;
 }
