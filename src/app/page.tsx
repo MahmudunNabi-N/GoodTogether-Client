@@ -43,7 +43,8 @@ const gallery = [
 export default function HomePage() {
   return (
     <>
-      <section className="[position:relative] [overflow:hidden] [background:var(--forest)] [color:#f7f7ee]">
+      {/* Hero Section */}
+      <section className="[position:relative] [overflow:hidden] [background:var(--hero-bg)] [color:#f7f7ee]">
         <div className="[width:min(1240px,_calc(100%_-_64px))] [min-height:590px] [margin:0_auto] [display:grid] [grid-template-columns:1.02fr_.98fr] [align-items:center] [gap:60px] [padding:72px_0_82px] max-[980px]:[gap:25px] max-[980px]:[min-height:540px] max-[760px]:[width:min(100%_-_36px,_620px)] max-[760px]:[display:flex] max-[760px]:[flex-direction:column] max-[760px]:[align-items:stretch] max-[760px]:[gap:25px] max-[760px]:[padding:62px_0_40px]">
           <div className="[position:relative] [z-index:2] [max-width:570px] [&_h1]:[margin-top:22px] [&_h1]:[color:#f7f7ee] [&_h1]:[font-size:clamp(48px,_6.2vw,_77px)] [&_h1]:[letter-spacing:-.075em] [&_h1]:[line-height:1.04] [&_h1_em]:[color:var(--lime)] [&_>_p]:[max-width:475px] [&_>_p]:[margin-top:22px] [&_>_p]:[color:#c8d0c8] [&_>_p]:[font-size:15px] [&_>_p]:[line-height:1.85] max-[760px]:[max-width:100%] max-[760px]:[&_h1]:[font-size:clamp(47px,_10vw,_66px)] max-[760px]:[&_>_p]:[max-width:520px] max-[480px]:[&_h1]:[font-size:46px]">
             <span className="[display:inline-flex] [align-items:center] [gap:8px] [color:var(--muted)] [font-size:10px] [font-weight:800] [letter-spacing:.16em] [line-height:1.4] [color:#c6d4be]">
@@ -79,7 +80,7 @@ export default function HomePage() {
             </div>
 
             <div className="[display:flex] [align-items:center] [gap:14px] [margin-top:60px] [&_strong]:[display:block] [&_small]:[display:block] [&_strong]:[color:#f1f4e9] [&_strong]:[font-size:11px] [&_small]:[margin-top:2px] [&_small]:[color:#acbbae] [&_small]:[font-size:10px] max-[760px]:[margin-top:34px]">
-              <div className="[display:flex] [padding-left:4px] [&_span]:[width:29px] [&_span]:[height:29px] [&_span]:[margin-left:-4px] [&_span]:[display:grid] [&_span]:[place-items:center] [&_span]:[border:2px_solid_var(--forest)] [&_span]:[border-radius:50%] [&_span]:[background:#d2ab91] [&_span]:[color:#253b2d] [&_span]:[font-size:9px] [&_span]:[font-weight:800] [&_span:nth-child(2)]:[background:#c7d58b] [&_span:nth-child(3)]:[background:#d68e77] [&_span:nth-child(4)]:[background:var(--lime)]">
+              <div className="[display:flex] [padding-left:4px] [&_span]:[width:29px] [&_span]:[height:29px] [&_span]:[margin-left:-4px] [&_span]:[display:grid] [&_span]:[place-items:center] [&_span]:[border:2px_solid_var(--hero-bg)] [&_span]:[border-radius:50%] [&_span]:[background:#d2ab91] [&_span]:[color:#253b2d] [&_span]:[font-size:9px] [&_span]:[font-weight:800] [&_span:nth-child(2)]:[background:#c7d58b] [&_span:nth-child(3)]:[background:#d68e77] [&_span:nth-child(4)]:[background:var(--lime)]">
                 <span>R</span>
                 <span>M</span>
                 <span>A</span>
@@ -92,6 +93,7 @@ export default function HomePage() {
             </div>
           </div>
 
+          {/* Hero Images */}
           <div className="[height:430px] [position:relative] max-[980px]:[height:390px] max-[760px]:[height:350px] max-[760px]:[margin:5px_10px_0] max-[480px]:[height:290px]">
             <div className="[position:absolute] [right:6%] [top:10px] [width:70%] [height:375px] [overflow:hidden] [border-radius:46%_46%_13px_13px] [transform:rotate(2deg)] [&_img]:[width:100%] [&_img]:[height:100%] [&_img]:[object-fit:cover] [&_img]:[filter:saturate(.82)] max-[980px]:[height:330px] max-[980px]:[width:74%] max-[760px]:[right:7%] max-[760px]:[width:68%] max-[760px]:[height:300px] max-[480px]:[height:260px]">
               <img
@@ -100,7 +102,7 @@ export default function HomePage() {
               />
             </div>
 
-            <div className="[&_img]:[width:100%] [&_img]:[height:100%] [&_img]:[object-fit:cover] [position:absolute] [left:0] [bottom:10px] [width:43%] [height:190px] [overflow:hidden] [border:7px_solid_var(--forest)] [border-radius:14px] [transform:rotate(-5deg)] max-[980px]:[height:155px] max-[760px]:[width:39%] max-[760px]:[height:135px] max-[760px]:[bottom:10px] max-[480px]:[height:108px] max-[480px]:[border-width:5px]">
+            <div className="[&_img]:[width:100%] [&_img]:[height:100%] [&_img]:[object-fit:cover] [position:absolute] [left:0] [bottom:10px] [width:43%] [height:190px] [overflow:hidden] [border:7px_solid_var(--hero-bg)] [border-radius:14px] [transform:rotate(-5deg)] max-[980px]:[height:155px] max-[760px]:[width:39%] max-[760px]:[height:135px] max-[760px]:[bottom:10px] max-[480px]:[height:108px] max-[480px]:[border-width:5px]">
               <img
                 src="https://images.unsplash.com/photo-1559027615-cd4628902d4a?auto=format&fit=crop&w=650&q=85"
                 alt="People helping with a community clean-up"
@@ -132,6 +134,7 @@ export default function HomePage() {
         </div>
       </section>
 
+      {/* Intro Section */}
       <section className="[background:var(--lime)] [color:#22372a] [&_.eyebrow]:[color:#536b38] [&_.eyebrow]:[flex:0_0_auto] [&_p]:[font-family:var(--font-manrope)] [&_p]:[font-size:clamp(16px,_2vw,_21px)] [&_p]:[font-weight:500] [&_p]:[letter-spacing:-.035em] [&_p_strong]:[font-weight:800] max-[760px]:[&_p]:[font-size:16px] max-[760px]:[&_p]:[line-height:1.5]">
         <div className="[width:min(1240px,_calc(100%_-_64px))] [min-height:108px] [margin:0_auto] [display:flex] [align-items:center] [gap:45px] max-[760px]:[width:min(100%_-_36px,_620px)] max-[760px]:[min-height:104px] max-[760px]:[gap:16px] max-[760px]:[&_.eyebrow]:[max-width:85px] max-[760px]:[&_.eyebrow]:[font-size:8px]">
           <span className="[display:inline-flex] [align-items:center] [gap:8px] [color:var(--muted)] [font-size:10px] [font-weight:800] [letter-spacing:.16em] [line-height:1.4]">
@@ -147,6 +150,7 @@ export default function HomePage() {
         </div>
       </section>
 
+      {/* Upcoming Events */}
       <section className="[padding:104px_0] max-[760px]:[padding:75px_0] home-events-section">
         <div className="[width:min(1240px,_calc(100%_-_64px))] [margin:0_auto] max-[760px]:[width:min(100%_-_36px,_620px)]">
           <SectionHeading
@@ -164,6 +168,7 @@ export default function HomePage() {
         </div>
       </section>
 
+      {/* How It Works */}
       <section className="[padding:104px_0] [background:var(--paper-2)] max-[760px]:[padding:75px_0]">
         <div className="[width:min(1240px,_calc(100%_-_64px))] [margin:0_auto] [display:grid] [grid-template-columns:.82fr_1.18fr] [gap:100px] max-[980px]:[gap:55px] max-[760px]:[width:min(100%_-_36px,_620px)] max-[760px]:[grid-template-columns:1fr] max-[760px]:[gap:38px]">
           <div className="[&_h2]:[margin-top:16px] [&_h2]:[font-size:clamp(38px,_4.8vw,_56px)] [&_h2]:[letter-spacing:-.075em] [&_h2_em]:[color:#789b42] [&_p]:[max-width:390px] [&_p]:[margin:20px_0_25px] [&_p]:[color:var(--muted)] [&_p]:[font-size:13px] [&_p]:[line-height:1.9] max-[760px]:[&_h2]:[font-size:44px]">
@@ -231,6 +236,7 @@ export default function HomePage() {
         </div>
       </section>
 
+      {/* Community Gallery */}
       <section className="[padding:104px_0] max-[760px]:[padding:75px_0] [padding-bottom:115px]">
         <div className="[width:min(1240px,_calc(100%_-_64px))] [margin:0_auto] max-[760px]:[width:min(100%_-_36px,_620px)]">
           <SectionHeading
@@ -283,7 +289,6 @@ export default function HomePage() {
             </p>
           </div>
 
-          {/* Changed form to div: no event handler in Server Component */}
           <div className="[position:relative] [z-index:1] [&_label]:[display:block] [&_label]:[margin-bottom:9px] [&_label]:[font-size:11px] [&_label]:[font-weight:800] [&_>_small]:[display:block] [&_>_small]:[margin-top:9px] [&_>_small]:[color:#7b8870] [&_>_small]:[font-size:9px]">
             <label htmlFor="newsletter-email">Your email address</label>
 
@@ -313,7 +318,8 @@ export default function HomePage() {
         </div>
       </section>
 
-      <section className="[padding:105px_0_110px] [background:var(--forest)] [color:#f7f7ee] [text-align:center] [&_.eyebrow]:[color:#c6d4be] [&_h2]:[margin-top:15px] [&_h2]:[color:#f7f7ee] [&_h2]:[font-size:clamp(42px,_6vw,_65px)] [&_h2]:[letter-spacing:-.075em] [&_h2_em]:[color:var(--lime)] [&_p]:[margin:16px_0_25px] [&_p]:[color:#b9c9b8] [&_p]:[font-size:13px] max-[760px]:[padding:80px_0]">
+      {/* Final CTA */}
+      <section className="[padding:105px_0_110px] [background:var(--hero-bg)] [color:#f7f7ee] [text-align:center] [&_.eyebrow]:[color:#c6d4be] [&_h2]:[margin-top:15px] [&_h2]:[color:#f7f7ee] [&_h2]:[font-size:clamp(42px,_6vw,_65px)] [&_h2]:[letter-spacing:-.075em] [&_h2_em]:[color:var(--lime)] [&_p]:[margin:16px_0_25px] [&_p]:[color:#b9c9b8] [&_p]:[font-size:13px] max-[760px]:[padding:80px_0]">
         <div className="[width:min(1240px,_calc(100%_-_64px))] [margin:0_auto] max-[760px]:[width:min(100%_-_36px,_620px)]">
           <span className="[display:inline-flex] [align-items:center] [gap:8px] [color:var(--muted)] [font-size:10px] [font-weight:800] [letter-spacing:.16em] [line-height:1.4]">
             YOUR NEIGHBOURHOOD IS WAITING
